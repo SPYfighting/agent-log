@@ -1,0 +1,19 @@
+flowchart TD
+    A["User request"] --> B{"Explicit command?"}
+    B -->|"/log-sum"| C["Write agent-log.md snapshot"]
+    B -->|"/log-resume"| D["Read full log for continuity"]
+    B -->|"/log-review"| E["Inspect evidence independently first"]
+    B -->|"Natural language trigger"| E
+
+    D --> F["Show opening risk warning"]
+    F --> G["Verify cheap environment facts"]
+    G --> H["Continue from verified next action"]
+    H --> I["Show closing risk reminder"]
+
+    E --> J["Read only scope if needed"]
+    J --> K["Build independent findings"]
+    K --> L["Compare findings with agent-log.md"]
+
+    C --> M["Stable Markdown handoff"]
+    I --> M
+    L --> M

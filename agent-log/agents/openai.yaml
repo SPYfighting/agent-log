@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Log"
+  short_description: "Portable handoff log for agent continuation"
+  default_prompt: "Use $agent-log with /log-sum, /log-resume, or /log-review to manage agent-log.md safely."
